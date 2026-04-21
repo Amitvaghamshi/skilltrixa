@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-50: #eff9ff;
+  --color-brand-100: #dff2ff;
+  --color-brand-200: #b8e6ff;
+  --color-brand-300: #79d2ff;
+  --color-brand-400: #38bdf8;
+  --color-brand-500: #0ea5e9;
+  --color-brand-600: #0284c7;
+  --color-brand-700: #0369a1;
+  --color-brand-800: #075985;
+  --color-brand-900: #0c4a6e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  @apply bg-brand-50 text-slate-800 antialiased;
+}
+
+/* Animated mesh used behind heroes & empty PageHero */
+.hero-mesh {
+  background-color: #e0f2fe;
+  background-image:
+    radial-gradient(at 12% 18%, rgba(56, 189, 248, 0.45) 0px, transparent 45%),
+    radial-gradient(at 88% 12%, rgba(14, 165, 233, 0.35) 0px, transparent 42%),
+    radial-gradient(at 70% 82%, rgba(125, 211, 252, 0.55) 0px, transparent 48%),
+    radial-gradient(at 20% 88%, rgba(2, 132, 199, 0.22) 0px, transparent 40%);
+  animation: mesh-shift 18s ease-in-out infinite alternate;
+}
+
+@keyframes mesh-shift {
+  0% {
+    filter: hue-rotate(0deg) saturate(1);
+    transform: scale(1);
+  }
+  100% {
+    filter: hue-rotate(-12deg) saturate(1.08);
+    transform: scale(1.03);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-soft {
+  animation: float-soft 7s ease-in-out infinite;
+}
+
+@keyframes shimmer-line {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.shimmer-edge {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-edge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 45%,
+    transparent 70%
+  );
+  animation: shimmer-line 4.5s ease-in-out infinite;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Subtle dot grid for cards */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(2, 132, 199, 0.12) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Brand gradient text for headlines */
+.text-gradient-brand {
+  background: linear-gradient(120deg, #0369a1 0%, #0ea5e9 45%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Soft noise overlay (SVG data URI) for depth on large panels */
+.bg-noise-soft {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-scroll {
+  animation: marquee-scroll 42s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-scroll {
+    animation: none;
+  }
+}
